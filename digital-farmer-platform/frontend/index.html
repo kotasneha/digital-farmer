@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Digital Farmer Education & Engagement</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <meta name="description" content="Learn, discuss, and organize farming events. Mobile-first, accessible community hub for farmers." />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" role="banner">
+    <h1>🌾 Digital Farmer</h1>
+    <nav aria-label="Primary" class="nav">
+      <button class="nav__link" data-view="learn" aria-current="page">Learn</button>
+      <button class="nav__link" data-view="forum">Forum</button>
+      <button class="nav__link" data-view="events">Events</button>
+      <button class="nav__link" data-view="account" id="accountLink">Account</button>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- Learn -->
+    <section id="view-learn" data-view="learn" class="view view--active" aria-labelledby="learn-title">
+      <h2 id="learn-title">Learn</h2>
+      <p>Welcome! This platform helps farmers learn and connect. Start by reading posts in the forum, asking questions, and creating or joining events.</p>
+      <details>
+        <summary>Tips for posting good questions</summary>
+        <ul>
+          <li>Mention your crop, region, and season.</li>
+          <li>Share what you've tried so far.</li>
+          <li>Be respectful and specific.</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- Forum -->
+    <section id="view-forum" data-view="forum" class="view" aria-labelledby="forum-title">
+      <div class="section-header">
+        <h2 id="forum-title">Community Forum</h2>
+        <div class="actions">
+          <button id="btn-refresh-posts" class="btn">Refresh</button>
+          <button id="btn-new-post" class="btn btn--primary">New Post</button>
+        </div>
+      </div>
+
+      <div id="posts" class="cards" role="list" aria-live="polite" aria-busy="false"></div>
+
+      <!-- New Post Modal -->
+      <dialog id="modal-post" aria-label="Create new post">
+        <form id="form-post" method="dialog">
+          <h3>Create a Post</h3>
+          <label>
+            <span>Title</span>
+            <input name="title" maxlength="150" required />
+          </label>
+          <label>
+            <span>Body</span>
+            <textarea name="body" rows="5" required></textarea>
+          </label>
+          <div class="dialog-actions">
+            <button type="submit" class="btn btn--primary">Publish</button>
+            <button type="button" class="btn" id="close-post">Cancel</button>
+          </div>
+        </form>
+      </dialog>
+
+      <!-- Comments Modal -->
+      <dialog id="modal-comments" aria-label="Post details and comments">
+        <article id="post-detail"></article>
+        <ul id="comments" class="comments" aria-live="polite"></ul>
+        <form id="form-comment" class="row">
+          <label class="grow">
+            <span class="sr-only">Comment</span>
+            <input name="body" placeholder="Write a comment…" required />
+          </label>
+          <button class="btn btn--primary">Send</button>
+        </form>
+        <div class="dialog-actions">
+          <button type="button" class="btn" id="close-comments">Close</button>
+        </div>
+      </dialog>
+    </section>
+
+    <!-- Events -->
+    <section id="view-events" data-view="events" class="view" aria-labelledby="events-title">
+      <div class="section-header">
+        <h2 id="events-title">Events</h2>
+        <div class="actions">
+          <button id="btn-refresh-events" class="btn">Refresh</button>
+          <button id="btn-new-event" class="btn btn--primary">Create Event</button>
+        </div>
+      </div>
+      <div id="events" class="cards" role="list" aria-live="polite" aria-busy="false"></div>
+
+      <!-- New Event Modal -->
+      <dialog id="modal-event" aria-label="Create event">
+        <form id="form-event" method="dialog">
+          <h3>New Event</h3>
+          <label>
+            <span>Title</span>
+            <input name="title" required />
+          </label>
+          <label>
+            <span>Description</span>
+            <textarea name="description" rows="4" required></textarea>
+          </label>
+          <label>
+            <span>Date</span>
+            <input name="event_date" type="date" required />
+          </label>
+          <label>
+            <span>Location</span>
+            <input name="location" required />
+          </label>
+          <div class="dialog-actions">
+            <button type="submit" class="btn btn--primary">Create</button>
+            <button type="button" class="btn" id="close-event">Cancel</button>
+          </div>
+        </form>
+      </dialog>
+    </section>
+
+    <!-- Account -->
+    <section id="view-account" data-view="account" class="view" aria-labelledby="account-title">
+      <h2 id="account-title">Account</h2>
+      <div id="auth-area">
+        <form id="form-register" class="card" autocomplete="off">
+          <h3>Register</h3>
+          <label>
+            <span>Username</span>
+            <input name="username" minlength="3" required />
+          </label>
+          <label>
+            <span>Password</span>
+            <input name="password" type="password" minlength="6" required />
+          </label>
+          <button class="btn btn--primary">Create Account</button>
+        </form>
+
+        <form id="form-login" class="card" autocomplete="off">
+          <h3>Login</h3>
+          <label>
+            <span>Username</span>
+            <input name="username" required />
+          </label>
+          <label>
+            <span>Password</span>
+            <input name="password" type="password" required />
+          </label>
+          <button class="btn btn--primary">Login</button>
+        </form>
+      </div>
+
+      <div id="account-info" class="hidden card">
+        <p>Signed in as <strong id="current-user"></strong></p>
+        <button id="btn-logout" class="btn">Logout</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <small>&copy; <span id="year"></span> Digital Farmer. Built mobile-first with accessibility in mind.</small>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite" class="toast" hidden></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
